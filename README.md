@@ -43,7 +43,8 @@ auditor-contratos/
 ├── adapters/                # Integrações externas
 │   ├── openai_adapter.py
 │   ├── chromadb_adapter.py
-│   └── document_loader.py
+│   ├── document_loader.py
+│   └── hybrid_search.py     # BM25 + embeddings (Hybrid Search)
 ├── common/                  # Código compartilhado
 │   ├── exceptions.py
 │   └── types.py
@@ -57,7 +58,10 @@ auditor-contratos/
 │   └── system_prompt.txt
 ├── tests/                   # Testes unitários
 ├── tutorial/                # (para preencher depois)
-├── docs/                    # Documentação
+├── docs/                    # Documentação detalhada
+├── rag_II.html              # Material teórico da Aula 2 (RAG + Agentes)
+├── hybrid_search.html       # Masterclass de Hybrid Search (BM25 + RRF)
+├── exemplo_hybrid_search.py # Script de exemplo do Hybrid Search
 └── main.py                  # Ponto de entrada
 ```
 
@@ -160,10 +164,27 @@ pytest tests/test_config.py
 
 ## 📚 Documentação Completa
 
-- **[QUICKSTART.md](docs/QUICKSTART.md)** - Início rápido em 5 minutos
-- **[INSTALACAO.md](docs/INSTALACAO.md)** - Guia detalhado de instalação
-- **[REFERENCIA_RAPIDA.md](docs/REFERENCIA_RAPIDA.md)** - Referência de comandos
-- **[PROJETO_COMPLETO.md](docs/PROJETO_COMPLETO.md)** - Visão geral do projeto
+Toda a documentação detalhada está na pasta [`docs/`](docs/):
+
+### 🚦 Para começar
+- **[docs/INDICE.md](docs/INDICE.md)** - Índice de navegação por toda a documentação
+- **[docs/QUICKSTART.md](docs/QUICKSTART.md)** - Início rápido em 5 minutos
+- **[docs/INSTALACAO.md](docs/INSTALACAO.md)** - Guia detalhado de instalação
+- **[docs/COMO_USAR.md](docs/COMO_USAR.md)** - Guia de uso do sistema
+
+### 🏗️ Arquitetura e implementação
+- **[docs/ARQUITETURA.md](docs/ARQUITETURA.md)** - Arquitetura modular (adapters/core/domain)
+- **[docs/IMPLEMENTACAO_COMPLETA.md](docs/IMPLEMENTACAO_COMPLETA.md)** - Detalhes da implementação
+- **[docs/API.md](docs/API.md)** - Referência da API interna do projeto
+- **[docs/PROJETO_COMPLETO.md](docs/PROJETO_COMPLETO.md)** - Visão geral e status do projeto
+
+### 📖 Referência
+- **[docs/REFERENCIA_RAPIDA.md](docs/REFERENCIA_RAPIDA.md)** - Referência de comandos e conceitos
+- **[docs/README.md](docs/README.md)** - README técnico da pasta docs
+
+### 🧩 Submódulos
+- **[v1/README.md](v1/README.md)** - Documentação da versão didática
+- **[tutorial/README.md](tutorial/README.md)** - Tutorial passo a passo (em construção)
 
 ## 🔄 Comparação: v1 vs Versão Profissional
 
@@ -209,15 +230,32 @@ source venv/bin/activate  # ou venv\Scripts\activate no Windows
 pip install -r requirements.txt
 ```
 
-## 📖 Material Didático
+## 📖 Material Didático (HTML)
 
-Abra `index.html` no navegador para ver o material teórico completo sobre:
-- Fundamentos de RAG
+Páginas interativas (Tailwind + Chart.js) com o conteúdo teórico da aula. Basta abrir no navegador — não requerem servidor.
+
+### 🎓 [rag_II.html](rag_II.html) — Aula 2: RAG & Agentes Inteligentes
+Material completo da aula com o tema **"Auditor de Contratos"**:
+- Fundamentos de RAG (Retrieval-Augmented Generation)
 - Estratégias de chunking
-- Embedding models
-- Vector databases
-- Agentes ReAct
+- Embedding models e vector databases (ChromaDB)
+- Padrão ReAct (Reasoning + Acting)
+- Tools e Output estruturado com Pydantic
 - Exercícios práticos
+
+### 🔎 [hybrid_search.html](hybrid_search.html) — Masterclass: Hybrid Search
+Arquitetura de busca híbrida aplicada ao Auditor de Contratos:
+- Limitações da busca puramente semântica (dense) e puramente léxica (BM25)
+- Algoritmo **BM25** passo a passo
+- **Reciprocal Rank Fusion (RRF)** para combinar rankings
+- Simulador interativo de queries (semântica vs. keyword vs. híbrida)
+
+### 🐍 Script complementar
+- **[exemplo_hybrid_search.py](exemplo_hybrid_search.py)** - Demonstra BM25 isolado e o `HybridSearchAdapter` completo (usa `adapters/hybrid_search.py`)
+
+```bash
+python exemplo_hybrid_search.py
+```
 
 ## 🎯 Próximos Passos
 
@@ -225,8 +263,9 @@ Abra `index.html` no navegador para ver o material teórico completo sobre:
 2. ✅ Leia o código de `v1/auditor_contratos.py`
 3. ✅ Execute a versão profissional (`python main.py`)
 4. ✅ Compare as duas implementações
-5. ✅ Explore o material teórico em `index.html`
-6. ✅ Implemente os exercícios avançados
+5. ✅ Explore o material teórico em [`rag_II.html`](rag_II.html) e [`hybrid_search.html`](hybrid_search.html)
+6. ✅ Rode `python exemplo_hybrid_search.py` para ver o Hybrid Search na prática
+7. ✅ Implemente os exercícios avançados
 
 ## 📄 Licença
 

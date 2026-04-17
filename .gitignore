@@ -33,6 +33,7 @@ env/
 
 # ChromaDB
 chroma_db/
+chroma_demo/
 *.db
 *.sqlite3
 
